@@ -47,6 +47,7 @@ sub presentation {
     $base->{details}        = [map $self->_presentation_details($_, %options), @{$self->value_hash}];
     $base->{ids}            = $self->ids;
     $base->{deleted_values} = $self->deleted_values;
+    $base->{purged}         = $self->is_purged;
 
     return $base;
 }
