@@ -73,6 +73,13 @@
     --bs-table-bg-state: transparent;
 }
 
+td.curval {
+    .table-curcommon {
+        --bs-table-background: $transparent;
+        --bs-table-bg: $transparent;
+    }
+}
+
 .popover.expanded:not(:has(*)) {
     padding: $padding-small-horizontal $padding-small-vertical;
 }
