@@ -205,6 +205,9 @@ class FilterComponent extends Component {
             } catch {
                 logging.log("Incorrect data object passed to queryBuilder");
             }
+        } else {
+            // If there isn't a filter base, set empty rules
+            $builderEl.queryBuilder("setRules", { rules: [] });
         }
     }
 
