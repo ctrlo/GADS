@@ -84,7 +84,13 @@ table.dataTable {
 }
 
 .table-striped {
-  border-bottom: 1px solid $gray;
+   border-bottom: 1px solid $gray;
+
+   td.curval & {
+    border-bottom: none;
+    padding-top: $spacer;
+    padding-bottom: $spacer;
+   }
 
   /* bottom border is too much for tables that are within the record view page */
   li & {

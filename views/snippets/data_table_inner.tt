@@ -6,7 +6,7 @@
   PROCESS snippets/datum.tt;
 %]
 
-<table class="table table-hover col-md-12" id="data-table">
+<table class="table table-hover col-md-12 data-table">
     <caption class="visually-hidden">Table for [% layout.record_name_plural | html %]</caption>
     <thead>
         <tr>

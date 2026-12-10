@@ -203,8 +203,11 @@ class FilterComponent extends Component {
                     $builderEl.queryBuilder("setRules", { rules: [] });
                 }
             } catch {
-                logging.log("Incorrect data object passed to queryBuilder");
+                logging.error("Incorrect data object passed to queryBuilder");
             }
+        } else {
+            // If there isn't a filter base, set empty rules
+            $builderEl.queryBuilder("setRules", { rules: [] });
         }
     }
 

@@ -21,7 +21,7 @@
     orderable = 0
   }];
 
-  IF layout.has_topics;
+  IF layout_obj.has_topics;
     table_columns.push({
       name      = "Topic",
       orderable = 0,
@@ -89,7 +89,7 @@
       }]
     };
 
-    IF layout.has_topics;
+    IF layout_obj.has_topics;
       row.fields.push({
         type       = col.internal ? "text" : "link",
         label      = col.topic.name,
