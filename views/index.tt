@@ -17,7 +17,7 @@
          data-dashboards="[% dashboards_json | html %]"
     >
       [% FOREACH widget IN dashboard.display_widgets %]
-      <div class="ld-widget-container" data-grid='[% widget.grid | html %]' data-type='[% widget.type | html %]'>
+      <div class="ld-widget-container" data-grid='[% widget.grid | html %]' data-widget-type='[% widget.type | html %]'>
         [% widget.html %]
       </div>
       [% END %]

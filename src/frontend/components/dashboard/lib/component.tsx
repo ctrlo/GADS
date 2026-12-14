@@ -40,7 +40,7 @@ export default class DashboardComponent extends Component {
         const widgets = widgetsEls.map((el: HTMLElement) => ({
             html: el.innerHTML,
             config: JSON.parse(el.getAttribute("data-grid")!),
-            type: el.getAttribute("data-type")!
+            type: el.getAttribute("data-widget-type")!
         }));
         const api = new ApiClient(this.element.getAttribute("data-dashboard-endpoint") || "");
 
