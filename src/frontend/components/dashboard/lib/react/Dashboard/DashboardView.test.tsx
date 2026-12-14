@@ -79,6 +79,6 @@ describe('DashboardView', () => {
         const editButton = screen.getByTestId('edit');
         expect(editButton).toBeInstanceOf(HTMLAnchorElement);
         editButton.click();
-        expect(props.onEditClick).toHaveBeenCalledWith('0');
+        expect(props.onEditClick).toHaveBeenCalledWith('0', 'notice');
     });
 });
