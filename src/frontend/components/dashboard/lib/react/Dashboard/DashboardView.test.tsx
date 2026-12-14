@@ -25,7 +25,8 @@ describe('DashboardView', () => {
                     x: 0,
                     y: 0
                 },
-                html: '<div data-testid="widget1">Widget 1</div>'
+                html: '<div data-testid="widget1">Widget 1</div>',
+                type: 'notice'
             }
         ];
 
@@ -60,7 +61,8 @@ describe('DashboardView', () => {
                     x: 0,
                     y: 0
                 },
-                html: '<div data-testid="widget1">Widget 1</div>'
+                html: '<div data-testid="widget1">Widget 1</div>',
+                type: 'notice'
             }
         ];
 
@@ -77,6 +79,6 @@ describe('DashboardView', () => {
         const editButton = screen.getByTestId('edit');
         expect(editButton).toBeInstanceOf(HTMLAnchorElement);
         editButton.click();
-        expect(props.onEditClick).toHaveBeenCalledWith('0');
+        expect(props.onEditClick).toHaveBeenCalledWith('0', 'notice');
     });
 });

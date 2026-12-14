@@ -63,6 +63,7 @@
         "node_modules",
         "dist",
         "src/**/*.test.ts",
+        "src/**/*.test.tsx",
         "src/**/*.definitions.ts",
         "src/frontend/testing/**/*.ts"
     ]

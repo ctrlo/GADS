@@ -100,6 +100,11 @@ export type WidgetProps = {
      * @type {Layout}
      */
     config: Layout;
+    /**
+     * The widget type
+     * @type {string}
+     */
+    type: string;
 };
 
 /**
@@ -212,6 +217,11 @@ export type AppModalProps = {
      * @type {string|null}
      */
     editHtml: string | null
+    /**
+     * The type of the widget
+     * @type {string}
+     */
+    modalType: string;
 };
 
 /**

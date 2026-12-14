@@ -15,7 +15,8 @@ describe('Widget', () => {
             x: 0,
             y: 0
         },
-        html: '<div>Test</div>'
+        html: '<div>Test</div>',
+        type: 'notice'
     };
 
     it('Renders a Widget with HTML set', () => {
