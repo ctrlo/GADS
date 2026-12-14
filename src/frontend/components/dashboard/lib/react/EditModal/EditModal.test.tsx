@@ -9,6 +9,7 @@ import {AppModalProps} from '../types';
 describe('EditModal', () => {
     it('Creates a modal',()=>{
         const modalProps:AppModalProps = {
+            modalType:'notice',
             closeModal:()=>{},
             deleteActiveWidget:()=>{},
             editError:'',
@@ -32,6 +33,7 @@ describe('EditModal', () => {
 
     it('Creates a modal with the HTML content',()=>{
         const modalProps:AppModalProps = {
+            modalType:'notice',
             closeModal:()=>{},
             deleteActiveWidget:()=>{},
             editError:'',
@@ -55,6 +57,7 @@ describe('EditModal', () => {
 
     it('Creates a modal with the error message',()=>{
         const modalProps:AppModalProps = {
+            modalType:'notice',
             closeModal:()=>{},
             deleteActiveWidget:()=>{},
             editError:'Error',
@@ -78,6 +81,7 @@ describe('EditModal', () => {
 
     it('Fires the close event as expected', ()=>{
         const modalProps:AppModalProps = {
+            modalType:'notice',
             closeModal:jest.fn(),
             deleteActiveWidget:jest.fn(),
             editError:'',
@@ -101,6 +105,7 @@ describe('EditModal', () => {
 
     it('Fires the delete event as expected', ()=>{
         const modalProps:AppModalProps = {
+            modalType:'notice',
             closeModal:jest.fn(),
             deleteActiveWidget:jest.fn(),
             editError:'',
@@ -131,7 +136,8 @@ describe('EditModal', () => {
             editModalOpen:true,
             formRef:React.createRef() as RefObject<HTMLDivElement>,
             loadingEditHtml:true,
-            saveActiveWidget:jest.fn()
+            saveActiveWidget:jest.fn(),
+            modalType:'notice'
         };
 
         render(

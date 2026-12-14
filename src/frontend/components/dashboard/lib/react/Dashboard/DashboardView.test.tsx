@@ -25,7 +25,8 @@ describe('DashboardView', () => {
                     x: 0,
                     y: 0
                 },
-                html: '<div data-testid="widget1">Widget 1</div>'
+                html: '<div data-testid="widget1">Widget 1</div>',
+                type: 'notice'
             }
         ];
 
@@ -60,7 +61,8 @@ describe('DashboardView', () => {
                     x: 0,
                     y: 0
                 },
-                html: '<div data-testid="widget1">Widget 1</div>'
+                html: '<div data-testid="widget1">Widget 1</div>',
+                type: 'notice'
             }
         ];
 

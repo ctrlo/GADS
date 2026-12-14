@@ -19,6 +19,7 @@ type AppState = {
     layout: any[];
     widgets: any[];
     activeItem: string;
+    modalType: string;
 };
 
 
@@ -42,7 +43,8 @@ export default class App extends Component<AppProps, AppState> {
             loading: false,
             layout: props.widgets.map((widget) => widget.config),
             widgets: props.widgets,
-            activeItem: ""
+            activeItem: "",
+            modalType: ""
         };
         sidebarObservable.addSubscriber(this);
         this.initializeGlobeComponents();
@@ -153,20 +155,23 @@ export default class App extends Component<AppProps, AppState> {
     /**
      * Action for the on edit click event
      * @param {string} id The ID of the widget to edit
+     * @param {string} type The type of the widget
      */
-    private onEditClick = (id: string) => {
+    private onEditClick = (id: string, type: string) => {
         return (event: React.MouseEvent) => {
             event.preventDefault();
-            this.showEditForm(id);
+            this.showEditForm(id, type);
         };
     };
 
     /**
      * Show the edit form for a widget
      * @param {string} id The ID of the widget to show the edit form for
+     * @param {string} type The type of the widget
      */
-    private showEditForm = (id: string) => {
+    private showEditForm = (id: string, type: string) => {
         this.setState({
+            modalType: type,
             editModalOpen: true,
             loadingEditHtml: true,
             activeItem: id
@@ -290,7 +295,7 @@ export default class App extends Component<AppProps, AppState> {
         });
         this.setState({ layout: newLayout, loading: false }, () => initializeRegisteredComponents(document.body));
         this.props.api.saveLayout(this.props.dashboardId!, newLayout);
-        this.showEditForm(id!);
+        this.showEditForm(id!, type);
     };
 
     /**
@@ -347,7 +352,8 @@ export default class App extends Component<AppProps, AppState> {
                     editModalOpen={this.state.editModalOpen}
                     formRef={this.formRef as RefObject<HTMLDivElement>}
                     loadingEditHtml={this.state.loadingEditHtml}
-                    saveActiveWidget={this.saveActiveWidget} />
+                    saveActiveWidget={this.saveActiveWidget}
+                    modalType={this.state.modalType} />
                 <DashboardView
                     gridConfig={this.props.gridConfig}
                     layout={this.state.layout}

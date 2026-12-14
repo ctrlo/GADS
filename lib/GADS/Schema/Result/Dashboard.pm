@@ -118,6 +118,7 @@ sub display_widgets
                 x      => $_->x,
                 y      => $_->y,
             },
+            type => $_->type,
         };
     } @widgets ];
 }
