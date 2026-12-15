@@ -1,7 +1,6 @@
 import { goodPassword, goodUser } from "../../support/constants";
 
-describe.skip("Error in Cypress stopping tests running headless", ()=>{
-describe('Another Test Suite', () => {
+describe('Table Wizard Basic Tests', () => {
     beforeEach(() => {
         cy.loginAndGoTo(goodUser, goodPassword, 'http://localhost:3000/table');
         cy.location("pathname").should("include", "/table");
@@ -59,5 +58,4 @@ describe('Another Test Suite', () => {
             expect(response.status).to.be.oneOf([302, 404]);
         });
     });
-});
 });
