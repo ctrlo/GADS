@@ -224,8 +224,5 @@ class CurvalLayoutBuilder extends LayoutBuilderBase implements ICurvalLayoutBuil
         cy.get("label")
             .contains(this.field)
             .click();
-        cy.get("button.btn-sm[data-delete='rule']")
-            .eq(1)
-            .click();
     }
 }
