@@ -890,7 +890,8 @@
           popover_body = col.helptext_html
           filter       = "html"
           is_required  = field_is_required
-          is_readonly  = readonly;
+          is_readonly  = readonly
+          is_disabled  = readonly;
       ELSE;
         INCLUDE fields/daterange.tt
           label        = field_label
@@ -911,6 +912,7 @@
             value        = editvalue.html_form.shift,
             is_required  = field_is_required,
             is_readonly  = readonly
+            is_disabled  = readonly
           }
           to = {
             id           = col.id _ "_to",
@@ -924,6 +926,7 @@
             value        = editvalue.html_form.shift
             is_required  = field_is_required,
             is_readonly  = readonly
+            is_disabled  = readonly
           };
       END;
     ELSIF col.type == "rag";
@@ -946,6 +949,7 @@
             popover_body = col.helptext_html
             filter       = "html"
             is_readonly  = 1
+            is_disabled  = 1
             hide_group   = 1;
         ELSE;
           INCLUDE fields/hidden.tt
@@ -970,6 +974,7 @@
           filter       = "html"
           is_required  = field_is_required
           is_readonly  = readonly
+          is_disabled  = readonly
           max_length   = col.max_length;
       ELSE;
         INCLUDE fields/textarea.tt
@@ -983,6 +988,7 @@
           filter       = "html"
           is_required  = field_is_required
           is_readonly  = readonly
+          is_disabled  = readonly
           hide_group   = 1
           rows         = 10
           max_length   = col.max_length;
@@ -1025,6 +1031,7 @@
           filter       = "html"
           is_required  = field_is_required
           is_readonly  = readonly
+          is_disabled  = readonly
           type         = field_input_type
           max_length   = col.max_length;
       ELSE;
@@ -1042,6 +1049,7 @@
           filter       = "html"
           is_required  = field_is_required
           is_readonly  = readonly
+          is_disabled  = readonly
           hide_group   = 1
           type         = field_input_type
           max_length   = col.max_length;
