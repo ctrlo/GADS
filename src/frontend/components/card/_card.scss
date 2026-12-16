@@ -219,3 +219,11 @@ a.card--settings {
         display: none;
     }
 }
+
+.modal-content {
+    .mt-3 {
+        .card--topic:not(:has(.list__items > li)) {
+            display: none !important;
+        }
+    }
+}
