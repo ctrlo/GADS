@@ -17,11 +17,6 @@
     @include form-label;
   }
 
-  .form-control[readonly] {
-    border-color: $transparent;
-    background-color: $gray-light;
-  }
-
   .form-control[disabled] {
     @include form-control-disabled;
   }
