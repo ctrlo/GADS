@@ -330,6 +330,13 @@ sub working_days_add
     @_ == 4
         or error "Parameters for working_days_add need to be: start, end, country, region";
 
+    $days =~ /^-?[0-9]+$/
+        or error __x"Invalid number of days: {days}", days => $days;
+
+    my $is_negative = $days < 0;
+    $days = $days * -1
+        if $is_negative;
+
     $country eq 'GB' or error "Only country GB is currently supported";
     $start_epoch or error "Date missing for working_days_add";
 
@@ -340,7 +347,7 @@ sub working_days_add
 
     while ($days)
     {
-        $start->add(days => 1);
+        $start->add(days => $is_negative ? -1 : 1);
 	if (!is_gb_holiday(
 		year => $start->year, month => $start->month, day => $start->day,
 		regions => [$region] )

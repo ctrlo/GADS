@@ -156,8 +156,20 @@ my @tests = (
                 return working_days_add(L1date1.epoch, 4, 'GB', 'EAW')
             end
         ",
-        before => '1482883200', # 28th Dec 2016
+        before => '1482883200', # 28th Dec 2016 (from 20th Dec, includes 2 bank holidays)
         after  => '1482883200',
+    },
+    {
+        name => 'working days subtract',
+        type => 'Calc',
+        code   => "
+            function evaluate (L1date1)
+                if L1date1 == nil then return nil end
+                return working_days_add(L1date1.epoch, -4, 'GB', 'EAW')
+            end
+        ",
+        before => '1481673600', # 14th Dec 2016 (from 20th Dec)
+        after  => '1481673600',
     },
     {
         name           => 'decimal calc',
