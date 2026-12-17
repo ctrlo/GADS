@@ -4690,7 +4690,8 @@ sub forwardHome {
         }
     }
     $page ||= '';
-    redirect "/$page";
+    $page = "/$page" if $page !~ m!^/!;
+    redirect $page;
 }
 
 sub _audit_log
@@ -4916,7 +4917,7 @@ sub _process_edit
             if (process( sub { $record->write(submission_token => param('submission_token')) }))
             {
                 my $forward = (!$id && $layout->forward_record_after_create) || param('submit') eq 'submit-and-remain'
-                    ? 'record/'.$record->current_id
+                    ? $record->url_full
                     : $layout->identifier.'/data';
                 $actions->{clear_saved_values} = $id ? $id: 0;
                 session 'actions' => $actions;
