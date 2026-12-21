@@ -9,7 +9,7 @@
     </div>
 [% END %]
 
-[% BLOCK curcommon_table %]
+[% MACRO curcommon_table(full_content) BLOCK %]
   [% curcommon_row_counter = 0 %]
     [% IF curval.links.first.presentation.columns.size %]
       <table class="table table-curcommon table-striped">
@@ -22,7 +22,7 @@
                     [% END %]
                     [% FOREACH col_inner IN link.presentation.columns %]
                         <td class="[% col_inner.type %]" title="[% col_inner.name %]">
-                            [% render_datum(col_inner) %]
+                            [% render_datum(col_inner, full_content) %]
                         </td>
                     [% END %]
                 </tr>
@@ -45,10 +45,10 @@
 [% MACRO render_curcommon_datum(is_multivalue, curval, header, full_content) BLOCK %]
     [% IF curval.text.length > MORE_LESS_TRESHOLD AND NOT full_content %]
         [% WRAPPER more_less_block %]
-            [% PROCESS curcommon_table %]
+            [% curcommon_table(full_content) %]
         [% END %]
     [% ELSE %]
-        [% PROCESS curcommon_table %]
+        [% curcommon_table(full_content) %]
     [% END %]
 [% END %]
 
@@ -149,6 +149,7 @@
       render_group(col);
     ELSE;
       full_content = 1 IF render_options == 'full';
+      full_content = 1 IF render_options;
 
       SWITCH col.data.type;
         CASE ['curval', 'autocur', 'filval'];
