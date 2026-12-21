@@ -11,6 +11,9 @@ sub presentation {
 
     $base->{grade} = $self->as_grade;
 
+    my @matches = grep { $_->rag eq $base->{grade} } @{$self->layout->enabled_rags};
+    $base->{description} = $matches[0]->description if @matches;
+
     return $base;
 }
 
