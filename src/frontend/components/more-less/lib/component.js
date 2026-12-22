@@ -156,9 +156,14 @@ class MoreLessComponent extends Component {
         }
         $ml.addClass("clipped");
 
+        const newContent =
+            ($(content).hasClass("card-body") ? "" : "<div class=\"card-body\">")
+            + content
+            + ($(content).hasClass("card-body") ? "" : "</div>");
+
         const $expandable = $("<div/>", {
             class: "expandable popover column-content card card-secondary",
-            html: `<div class="card-body">${content}</div>`
+            html: newContent
         });
 
         const toggleLabel = "Show " + column + " ⇒";
