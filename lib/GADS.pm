@@ -1988,7 +1988,7 @@ any qr{/(record|history|purge|purgehistory)/([0-9]+)} => require_login sub {
     $return->{is_history} = $action eq 'history';
     $return->{reports} = $layout->reports();
 
-    if ($layout->record_as_dashboard && $view_query ne 'full')
+    if ($layout->record_as_dashboard && $view_query ne 'full' && $action ne 'history')
     {
         my $dashboard = schema->resultset('Dashboard')->record_dashboard(
             current_id  => $id,

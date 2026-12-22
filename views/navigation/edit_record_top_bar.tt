@@ -1,3 +1,4 @@
+[% UNLESS is_history %]
 <div class="content-block__navigation">
   <div class="content-block__navigation-left">
     <div class="list list--horizontal list--no-borders">
@@ -22,3 +23,4 @@
     </div>
   </div>
 </div>
+[% END %]
