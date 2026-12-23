@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunklinkspace=self.webpackChunklinkspace||[]).push([[362],{5818(n,e,l){l.d(e,{default:()=>a});var s=l(4692);function a(n){n.on("click",n=>{const e=s(n.target).closest(".btn-js-show-blank").find(".btn__title")[0],l="Show blank values"===e.innerHTML;s(".list__item--blank").toggle(l),e.innerHTML=l?"Hide blank values":"Show blank values"})}}}]);

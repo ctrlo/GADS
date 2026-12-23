@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunklinkspace=self.webpackChunklinkspace||[]).push([[350],{3172(e,n,c){c.d(n,{default:()=>f});var a=c(4692);function f(e){e.on("click",()=>a(window).off("beforeunload"))}}}]);
