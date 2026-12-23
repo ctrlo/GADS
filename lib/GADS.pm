@@ -62,7 +62,7 @@ use GADS::RecordsGraph;
 use GADS::SAML;
 use GADS::Type::Permissions;
 use GADS::Users;
-use GADS::Util;
+use GADS::Util qw/email_valid/;
 use GADS::View;
 use GADS::Views;
 use GADS::Helper::BreadCrumbs qw(Crumb);
@@ -602,7 +602,7 @@ any ['get', 'post'] => '/login' => sub {
     {
         if (my $username = param('emailreset'))
         {
-            if (GADS::Util->email_valid($username))
+            if (email_valid($username))
             {
                 $audit->login_change("Password reset request for $username");
                 my $result = password_reset_send(username => $username);
@@ -2059,7 +2059,7 @@ any ['get', 'post'] => '/resetpw' => sub {
     {
         if (my $username = param('emailreset'))
         {
-            if (GADS::Util->email_valid($username))
+            if (email_valid($username))
             {
                 $audit->login_change("Password reset request for $username");
                 my $result = password_reset_send(username => $username);

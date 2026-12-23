@@ -21,6 +21,7 @@ package GADS::View;
 use GADS::Alert;
 use GADS::Filter;
 use GADS::Schema;
+use GADS::Util qw/has_curuser/;
 use Log::Report 'linkspace';
 use MIME::Base64;
 use String::CamelCase qw(camelize);
@@ -290,9 +291,9 @@ sub _build_has_curuser
 {   my $self = shift;
     !! grep {
         ($self->layout->column($_->{column_id})->type eq 'person'
-            && $_->{value} && $_->{value} eq '[CURUSER]')
+            && $_->{value} && has_curuser($_->{value}))
         || ($self->layout->column($_->{column_id})->return_type eq 'string'
-            && $_->{value} && $_->{value} eq '[CURUSER]')
+            && $_->{value} && has_curuser($_->{value}))
     } @{$self->filter->filters};
 }
 

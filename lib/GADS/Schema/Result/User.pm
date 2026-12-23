@@ -13,6 +13,7 @@ use Digest::SHA  qw/hmac_sha256 sha256/;
 use GADS::Audit;
 use GADS::Config;
 use GADS::Email;
+use GADS::Util qw/email_valid/;
 use HTML::Entities qw/encode_entities/;
 use HTTP::Request::Common;
 use Imager::Color;
@@ -425,22 +426,40 @@ sub _build_view_limits_with_blank
     return [undef];
 }
 
-# Whether this user has a view limit on a particular table
-sub has_view_limit
-{   my ($self, $instance_id) = @_;
+# Whether this user is limited to any views that are specific to their user
+# account
+sub has_view_limit_with_curuser
+{   my ($self, $layout) = @_;
+    my @view_limits = $self->view_limits_overall($layout);
+    !! grep $_->has_curuser, @view_limits;
+}
+
+# All the views that this user is limited to for a particular table
+sub view_limits_overall
+{   my ($self, $layout) = @_;
+    my $views   = GADS::Views->new(
+        # Current user may not have access to all fields in view,
+        # permissions are managed when sending the alerts
+        user        => $self,
+        schema      => $self->result_source->schema,
+        layout      => $layout,
+        instance_id => $layout->instance_id,
+    );
     # Yes if they have a limited view on their user account
-    return 1 if $self->view_limits->search({
-        'view.instance_id' => $instance_id,
+    my @view_limit_ids = $self->view_limits->search({
+        'view.instance_id' => $layout->instance_id,
     }, {
         join => 'view',
-    })->next;
+    })->get_column('view.id')->all;
     # Yes if there is an overall one on the table
-    return 1 if $self->result_source->schema->resultset('Layout')->search({
-        instance_id   => $instance_id,
-        view_limit_id => { '!=' => undef },
-    })->next;
+    push @view_limit_ids, $self->result_source->schema->resultset('Instance')->search({
+        'me.id'           => $layout->instance_id,
+        'me.view_limit_id' => { '!=' => undef },
+    })->get_column('me.view_limit_id')->all if !@view_limit_ids;
     # Otherwise no
-    return 0;
+    map {
+        $views->view($_)
+    } @view_limit_ids;
 }
 
 sub set_view_limits
@@ -664,7 +683,7 @@ sub update_user
           or error __x"Invalid department {id}", id => $params{department_id};
       !defined $params{team_id} || $params{team_id} =~ /^[0-9]+$/
           or error __x"Invalid team {id}", id => $params{team_id};
-      GADS::Util->email_valid($params{email})
+      email_valid($params{email})
           or error __x"The email address \"{email}\" is invalid", email => $params{email};
 
       my $msg = __x"User updated: ID {id}, username: {username}",

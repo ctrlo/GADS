@@ -28,6 +28,7 @@ use GADS::Filter;
 use GADS::Graph::Data;
 use GADS::Record;
 use GADS::Timeline;
+use GADS::Util qw/has_curuser/;
 use GADS::View;
 use HTML::Entities;
 use JSON qw(encode_json);
@@ -2645,7 +2646,7 @@ sub rule_to_condition
 
             $_ =~ s/\_/\\\_/g if $operator eq '-like';
 
-            if ($_ && $_ =~ /\[CURUSER(\.(ORG|DEPT|TEAM|ID|TITLE|EMAIL))?\]/)
+            if ($_ && has_curuser($_))
             {
                 my $curuser = $options{user} || $self->user
                     or warning "FIXME: user not set for filter";

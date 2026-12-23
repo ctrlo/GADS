@@ -19,7 +19,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 package GADS::Users;
 
 use GADS::Email;
-use GADS::Util;
+use GADS::Util qw/email_valid/;
 use Log::Report 'linkspace';
 use POSIX ();
 use Scope::Guard qw(guard);
@@ -203,7 +203,7 @@ sub register
     my $site = $self->schema->resultset('Site')->next;
 
     error __"Please enter a valid email address"
-        unless GADS::Util->email_valid($params{email});
+        unless email_valid($params{email});
 
     my @fields = qw(firstname surname email account_request_notes);
     push @fields, 'organisation' if $site->register_show_organisation;

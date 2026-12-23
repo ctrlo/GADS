@@ -236,6 +236,28 @@ sub _build_user_normal2
     $self->_users->{normal2};
 }
 
+# Only usable if configured as an option in users_to_create
+has user_normal3 => (
+    is      => 'lazy',
+    clearer => 1,
+);
+
+sub _build_user_normal3
+{   my $self = shift;
+    $self->_users->{normal3};
+}
+
+# Only usable if configured as an option in users_to_create
+has user_normal4 => (
+    is      => 'lazy',
+    clearer => 1,
+);
+
+sub _build_user_normal4
+{   my $self = shift;
+    $self->_users->{normal4};
+}
+
 has _users => (
     is  => 'lazy',
     isa => HashRef,

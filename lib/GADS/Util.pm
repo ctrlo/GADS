@@ -21,12 +21,28 @@ use strict;
 
 package GADS::Util;
 
+use base 'Exporter';
+
+my @config = qw/
+    email_valid
+    has_curuser
+/;
+
+our @EXPORT_OK   = (@config);
+our %EXPORT_TAGS =
+  ( listconfig => \@config
+  , all        => \@EXPORT_OK
+  );
+
 # Noddy email address validator. Not much point trying to be too clever here.
 # We don't use Email::Valid, as that will check for RFC822 address as opposed
 # to pure email address on its own.
 sub email_valid
-{   my ($class, $email) = @_;
-    $email =~ m/^[=+\'a-z0-9._-]+@[a-z0-9.-]+\.[a-z]{2,10}$/i;
+{   shift =~ m/^[=+\'a-z0-9._-]+@[a-z0-9.-]+\.[a-z]{2,10}$/i;
+}
+
+sub has_curuser
+{   shift =~ m/^\[CURUSER(\.(ORG|DEPT|TEAM|ID|TITLE|EMAIL))?\]$/;
 }
 
 1;

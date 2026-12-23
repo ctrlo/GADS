@@ -152,28 +152,33 @@ sub update_cache
         return;
     }
 
+    # All the users that this alert applies to. Some may be restricted to
+    # specific records and thus have a different alerting table to others.
+    my @users_search = map $_->user, $self->schema->resultset('Alert')->search({
+        view_id => $view->id
+    }, {
+        prefetch => 'user'
+    })->all;
+
     # If the view contains a CURUSER filter or the user of the alert has a
     # limited view, then we need separate alert caches for each user that has
     # this alert.
-    # If the all_users flag is set we need to consider this for all users.
-    my @users_search = $options{all_users}
-        ? map $_->user, $self->schema->resultset('Alert')->search({
-            view_id => $view->id
-        }, {
-            prefetch => 'user'
-        })->all
-        : ($self->user);
-
     my @users;
     if ($view->has_curuser)
     {
         # View has CURUSER filter - always need user-specific cache
         @users = @users_search;
     }
-    elsif (grep $_->has_view_limit($self->layout->instance_id), @users_search)
+    elsif (my @limited_users = grep $_->has_view_limit_with_curuser($self->layout), @users_search)
     {
-        # Need user specific cache if any user of the alter is view-limited
-        @users = @users_search;
+        # Need user specific cache if any user of the alert is view-limited
+        @users = @limited_users;
+        my %limited_user_hash = map { $_->id => 1 } @limited_users;
+        # If there are other users of this alert that are not view-restricted,
+        # then also generate a normal unrestricted view of the relevant alert
+        # items
+        push @users, undef
+            if grep !$limited_user_hash{$_->id}, @users_search;
     }
     else {
         # Normal cache
@@ -194,7 +199,9 @@ sub update_cache
             view   => $view,
         );
 
-        my $user_id = $view->has_curuser ? $user->id : undef;
+        # User-specific view of these records?
+        my $user_id = $view->has_curuser || ($user && $user->has_view_limit_with_curuser($self->layout))
+            ? $user->id : undef;
 
         my %exists;
         # For each item in this view, see if it exists in the cache. If it doesn't,
@@ -235,31 +242,23 @@ sub update_cache
         }
     }
 
-    # Now delete any alerts that should not be there that are applicable to our update
-    if ($view->has_curuser)
-    {
-        # Possibly just changed to curuser, cleanup any
-        # undef user rows from previous alert
-        $self->schema->resultset('AlertCache')->search({
-            view_id => $view->id,
-            user_id => undef,
-        })->delete;
-        # Cleanup any user_id alerts for users that no longer have this alert
-        if ($options{all_users})
-        {
-            $self->schema->resultset('AlertCache')->search({
-                view_id => $view->id,
-                user_id => [ '-and', [map { +{ '!=' => $_->id } } @users] ],
-            })->delete;
-        }
-    }
-    else {
-        # Cleanup specific user_id alerts for (now) non-curuser alert
-        $self->schema->resultset('AlertCache')->search({
-            view_id => $view->id,
-            user_id => { '!=' => undef },
-        })->delete;
-    }
+    # Also delete any non-applicable ones, that we haven't already dealt with
+    # above.e.g. if the view has changed from/to one with a curuser then the
+    # alert cache that user may not have been processed above but still needs
+    # to be removed.
+    # First all with a defined user ID (either all of them, if the search is
+    # only undef, or specific ones).
+    $self->schema->resultset('AlertCache')->search({
+        view_id => $view->id,
+        user_id => { '!=' => [ -and => map $_ ? $_->id : undef, @users ] },
+    })->delete;
+    # The above query will not have deleted undefined user IDs though, due to
+    # the sql query generated. Now delete any undefined (unrestricted) alert
+    # caches, if there is no longer a generic alert cache:
+    $self->schema->resultset('AlertCache')->search({
+        view_id => $view->id,
+        user_id => undef,
+    })->delete unless grep !defined $_, @users;
 
     $guard->commit;
 }
@@ -298,18 +297,15 @@ sub write
             $guard->commit;
         }
     }
-    elsif(defined $self->frequency) {
-        # Check whether this view already has alerts. No need for another
-        # cache if so, unless view contains CURUSER
-        my $exists = $self->schema->resultset('Alert')->search({ view_id => $self->view_id })->count;
-
+    elsif (defined $self->frequency)
+    {
         my $alert = $self->schema->resultset('Alert')->create({
             view_id   => $self->view_id,
             user_id   => $self->user->id,
             frequency => $self->frequency,
         });
         $self->_set_id($alert->id);
-        $self->update_cache if !$exists || $self->view->has_curuser;
+        $self->update_cache;
     }
 }
 

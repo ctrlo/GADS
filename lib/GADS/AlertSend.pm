@@ -174,7 +174,7 @@ sub _process_instance
             my @users;
             foreach my $alert (@{$view->all_alerts})
             {
-                if ($alert->user->has_view_limit($layout->instance_id) || $view->has_curuser)
+                if ($view->has_curuser || $alert->user->has_view_limit_with_curuser($layout))
                 {
                     push @users, $alert->user;
                 }
@@ -192,7 +192,7 @@ sub _process_instance
                     layout  => $layout,
                     user    => $user,
                 );
-                push @foundin, $records->search_view($current_ids, $view);
+                push @foundin, $records->search_view($current_ids, $view, $user);
             }
         }
         foreach my $now_in (@foundin)
@@ -251,13 +251,13 @@ sub _process_instance
         # Now go through each of the views/alerts that the records *were* in, and
         # work out whether the record has disappeared from any.
         my @gone;
-        foreach my $alert (@original)
+        foreach my $alert_cache (@original)
         {
             # See if it's still in the views. We use the previously created hash
             # that contains all the views that the records are now in.
-            my $view_id = $alert->view_id;
-            my $user_id = $alert->user_id || '';
-            my $cid     = $alert->current_id;
+            my $view_id = $alert_cache->view_id;
+            my $user_id = $alert_cache->user_id || '';
+            my $cid     = $alert_cache->current_id;
             if (!$now_in_views
                 ->{$view_id}
                 ->{$user_id}
@@ -395,8 +395,19 @@ sub _gone_arrived
     foreach my $item (@items)
     {
         my @users;
-        foreach my $alert (@{$item->{view}->all_alerts})
+        # If user ID is null then we need all alerts for this view that are not
+        # for restricted users
+        my @alerts = $item->{user_id}
+            ? $item->{view}->_view->alerts->search({ user_id => $item->{user_id} })->all
+            : $item->{view}->_view->alerts->all;
+        foreach my $alert (@alerts)
         {
+            my $view = $item->{view};
+            my $user = $alert->user;
+
+            my $is_curuser = $view->has_curuser || $user->has_view_limit_with_curuser($self->layout);
+
+            next if !$item->{user_id} && $is_curuser;
             if ($alert->frequency)
             {
                 # send later
